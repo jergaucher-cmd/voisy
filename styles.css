@@ -2008,3 +2008,170 @@ input[type="datetime-local"].form-input { cursor: pointer; }
 }
 .lp-footer-tagline { font-size: 13px; font-style: italic; color: var(--text-muted); }
 .lp-footer-copy { margin-left: auto; font-size: 13px; color: var(--text-muted); }
+
+/* =====================================================================
+   MODERN UI v2 — couche de modernisation (surcharge les styles ci-dessus)
+   Retirer ce bloc pour revenir à l'ancien design.
+   ===================================================================== */
+:root {
+  --bg: #F6F7F4;
+  --surface: #FFFFFF;
+  --ink-soft: rgba(13,43,30,0.72);
+  --accent: #1F7A55;
+  --accent-soft: rgba(31,122,85,0.10);
+  --border: rgba(13,43,30,0.08);
+  --border-mid: rgba(13,43,30,0.14);
+  --radius: 18px;
+  --radius-md: 14px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 1px 2px rgba(13,43,30,0.05), 0 2px 8px rgba(13,43,30,0.04);
+  --shadow-md: 0 2px 4px rgba(13,43,30,0.05), 0 12px 28px -10px rgba(13,43,30,0.16);
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+body { background: var(--bg); letter-spacing: -0.005em; }
+
+/* ---- Barres du haut / navigation ---- */
+.top-bar, .feed-header {
+  background: rgba(246,247,244,0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.top-bar-title { font-size: 19px; letter-spacing: -0.01em; text-transform: none; }
+#bottom-nav {
+  background: rgba(255,255,255,0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--border);
+}
+.nav-btn { font-weight: 700; letter-spacing: 0; color: rgba(13,43,30,0.38); }
+.nav-btn svg { stroke: rgba(13,43,30,0.38); }
+.nav-btn.active, .nav-btn.active svg { color: var(--accent); stroke: var(--accent); }
+.post-btn-circle {
+  width: 48px; height: 48px; border-radius: 16px;
+  background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%);
+  box-shadow: 0 8px 18px -6px rgba(13,43,30,0.45);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.post-btn-circle:active { transform: scale(0.92); background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%); }
+.badge { border-color: var(--surface); box-shadow: 0 2px 6px rgba(239,68,68,0.35); }
+
+/* ---- Boutons ---- */
+.btn {
+  border-radius: 14px; text-transform: none; letter-spacing: 0;
+  font-size: 15px; font-weight: 800; min-height: 52px;
+  transition: transform .15s var(--ease), box-shadow .2s var(--ease), background .2s, color .2s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary, .btn-secondary {
+  background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%);
+  border-color: transparent; color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(13,43,30,0.5);
+}
+.btn-primary:hover, .btn-secondary:hover { background: linear-gradient(135deg, #25885f 0%, #12382a 100%); color: #fff; }
+.btn-outline { border: 1.5px solid var(--border-mid); background: var(--surface); color: var(--ink); }
+.btn-outline:hover { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
+.btn-ghost { background: rgba(13,43,30,0.05); }
+.btn-help {
+  border-radius: 14px; letter-spacing: 0; font-weight: 800; font-size: 14px;
+  background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%); border-color: transparent; color: #fff;
+}
+.btn-help:hover { background: linear-gradient(135deg, #25885f 0%, #12382a 100%); color: #fff; }
+.btn-help.offre { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-mid); }
+.btn-help.offre:hover { background: var(--accent-soft); color: var(--ink); }
+
+/* ---- Formulaires ---- */
+.form-label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.form-input, .form-select {
+  border: 1.5px solid var(--border-mid); border-radius: 14px;
+  background: var(--surface); padding: 15px 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-input:focus, .form-select:focus {
+  border: 1.5px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.form-input::placeholder { color: rgba(13,43,30,0.32); }
+.auth-tabs { border-radius: 14px; padding: 4px; background: rgba(13,43,30,0.05); border: none; }
+.auth-tab { border-radius: 11px; text-transform: none; letter-spacing: 0; font-size: 14px; }
+.auth-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.auth-hero { background: linear-gradient(160deg, #123D2B 0%, #0D2B1E 60%, #091C14 100%); border-radius: 0 0 28px 28px; }
+
+/* ---- Fil / filtres : puces en pilule ---- */
+.geo-chip, .date-chip, .fs-time-chip, .fs-cat-chip {
+  border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+  letter-spacing: 0; font-weight: 700;
+  transition: transform .15s var(--ease), background .2s, color .2s, border-color .2s;
+}
+.geo-chip, .date-chip { padding-left: 16px; padding-right: 16px; }
+.geo-chip.active, .date-chip.active {
+  background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%);
+  border-color: transparent; color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(13,43,30,0.55);
+}
+.filter-icon-btn { border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
+.feed-list { gap: 14px; padding: 18px 16px 12px; }
+
+/* ---- Cartes de posts ---- */
+.post-card {
+  border: none; border-radius: var(--radius);
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-sm), inset 4px 0 0 var(--cat, rgba(13,43,30,0.12));
+  transition: transform .2s var(--ease), box-shadow .25s var(--ease);
+}
+.post-card[data-categorie="Entraide"]   { --cat: #2D9B6F; border-left: none; }
+.post-card[data-categorie="Animaux"]    { --cat: #E8834A; border-left: none; }
+.post-card[data-categorie="Sport"]      { --cat: #4A90E2; border-left: none; }
+.post-card[data-categorie="Sorties"]    { --cat: #9B6FD4; border-left: none; }
+.post-card[data-categorie="Objets"]     { --cat: #C4A84A; border-left: none; }
+.post-card[data-categorie="Événements"] { --cat: #E24A7A; border-left: none; }
+.post-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md), inset 4px 0 0 var(--cat, rgba(13,43,30,0.12)); }
+.post-card:active { transform: scale(0.985); box-shadow: var(--shadow-sm), inset 4px 0 0 var(--cat, rgba(13,43,30,0.12)); }
+.pc-top { padding: 14px 16px 4px; }
+.pc-type-label { letter-spacing: 0.06em; }
+.pc-desc { padding: 4px 16px 10px; font-size: 15px; line-height: 1.45; }
+.pc-event-date { padding: 0 16px 3px; }
+.pc-footer { padding: 8px 16px 12px; border-top: 1px solid var(--border); }
+.post-type-badge { border-radius: 999px; padding: 4px 11px; letter-spacing: 0.05em; }
+.post-type-badge.offre { background: var(--accent); }
+.post-type-badge.evenement { background: #1B4332; }
+
+/* ---- Création de post ---- */
+.post-type-option, .category-option {
+  border-radius: 16px !important; box-shadow: var(--shadow-sm);
+  transition: transform .15s var(--ease), box-shadow .2s, background .2s, border-color .2s;
+}
+.post-type-option:active, .category-option:active { transform: scale(0.97); }
+.post-type-option-label { letter-spacing: 0.04em; }
+.category-option-label { letter-spacing: 0.03em; }
+
+/* ---- Messages ---- */
+.conv-item { border-radius: 16px; }
+.message-bubble { border-radius: 20px; padding: 11px 15px; }
+.message-bubble.sent { background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%); border-bottom-right-radius: 6px; }
+.message-bubble.received { background: var(--surface); border: none; box-shadow: var(--shadow-sm); border-bottom-left-radius: 6px; }
+.conv-input { border-radius: 999px; background: var(--surface); border: 1.5px solid var(--border-mid); }
+.conv-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.conv-send-btn { border-radius: 50%; background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%); }
+
+/* ---- Profil, feuilles, toasts, états vides ---- */
+.profile-hero { background: linear-gradient(160deg, #123D2B 0%, #0D2B1E 70%); border-radius: 0 0 28px 28px; }
+.card { border: none; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.modal-sheet { border-radius: 26px 26px 0 0 !important; box-shadow: 0 -20px 50px -12px rgba(13,43,30,0.28); }
+.modal-handle { width: 40px; height: 4px; border-radius: 4px; background: rgba(13,43,30,0.16); }
+.modal-title, .fs-title { text-transform: none; letter-spacing: -0.01em; font-size: 18px; }
+.toast { border-radius: 14px; box-shadow: var(--shadow-md); font-weight: 700; }
+.empty-title { text-transform: none; letter-spacing: -0.01em; font-size: 18px; }
+
+/* ---- Desktop : barre latérale ---- */
+.sidebar-nav-btn { border-radius: 14px; transition: background .2s; }
+.sidebar-nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+.sidebar-publish-btn { border-radius: 14px; background: linear-gradient(135deg, #1F7A55 0%, #0D2B1E 100%); box-shadow: 0 10px 22px -10px rgba(13,43,30,0.5); }
+
+/* ---- Entrée douce des cartes ---- */
+@keyframes vy-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.post-card, .conv-item { animation: vy-rise .35s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .post-card, .conv-item { animation: none; } }
+
+/* Correctif contraste : bouton Publier (desktop) */
+button.sidebar-publish-btn, button.sidebar-publish-btn svg, button.sidebar-publish-btn span { color: #fff; stroke: #fff; }
